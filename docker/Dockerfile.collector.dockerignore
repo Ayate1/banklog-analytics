@@ -1,0 +1,7 @@
+**
+!collect/
+!collect/cloud_batch.py
+!collect/cloud_collector.py
+!collect/requirements-cloud.txt
+!config/
+!config/cloud.json
