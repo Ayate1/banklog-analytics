@@ -1,0 +1,64 @@
+version: 2
+models:
+- name: ana_daily_log_volume
+  description: On which UTC dates do log volumes peak, by source? One row per date and source; valid events
+    only.
+  columns:
+  - name: event_date
+    data_tests:
+    - not_null
+  - name: source_id
+    data_tests:
+    - not_null
+  - name: total_events
+    data_tests:
+    - not_null
+- name: ana_severity_by_service
+  description: Which simulated banking services have the highest severe-event rates? ERROR, SEVERE, FAILURE
+    and FATAL divided by all valid events per service.
+  columns:
+  - name: service_key
+    data_tests:
+    - not_null
+    - unique
+  - name: total_events
+    data_tests:
+    - not_null
+    - unique
+- name: ana_host_alerts
+  description: Which BGL nodes generate the most source-labelled alerts? Alert rate uses events with known
+    alert flags.
+  columns:
+  - name: host_key
+    data_tests:
+    - not_null
+    - unique
+  - name: total_events
+    data_tests:
+    - not_null
+    - unique
+- name: ana_storage_by_component
+  description: Which BGL components generate the largest original log byte volume? Raw uncompressed line
+    bytes for valid events only, not actual warehouse storage or cost.
+  columns:
+  - name: component_key
+    data_tests:
+    - not_null
+    - unique
+  - name: total_events
+    data_tests:
+    - not_null
+    - unique
+- name: ana_service_version_quality
+  description: How do error rates vary across observed simulated service versions? ERROR and FATAL divided
+    by valid events per service and version; descriptive, not causal.
+  columns:
+  - name: service_key
+    data_tests:
+    - not_null
+  - name: service_version
+    data_tests:
+    - not_null
+  - name: total_events
+    data_tests:
+    - not_null
