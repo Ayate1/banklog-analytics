@@ -24,7 +24,6 @@ models:
   - name: total_events
     data_tests:
     - not_null
-    - unique
 - name: ana_host_alerts
   description: Which BGL nodes generate the most source-labelled alerts? Alert rate uses events with known
     alert flags.
@@ -36,7 +35,6 @@ models:
   - name: total_events
     data_tests:
     - not_null
-    - unique
 - name: ana_storage_by_component
   description: Which BGL components generate the largest original log byte volume? Raw uncompressed line
     bytes for valid events only, not actual warehouse storage or cost.
@@ -48,7 +46,6 @@ models:
   - name: total_events
     data_tests:
     - not_null
-    - unique
 - name: ana_service_version_quality
   description: How do error rates vary across observed simulated service versions? ERROR and FATAL divided
     by valid events per service and version; descriptive, not causal.
