@@ -1,17 +1,6 @@
-WITH source_data AS (
-
-    SELECT *
-    FROM "banklog"."raw"."records"
-
-    WHERE entity = 'banking_logs'
-      AND source_id = 'banking_simulated'
-
-),
-
-transformed AS (
-
-    SELECT
-
+-- All banking events remain visible in staging, including invalid ones.
+WITH extracted AS (
+    SELECT run_id, ingested_at, source_id, payload,
         
 
     
@@ -23,11 +12,7 @@ transformed AS (
 
     
 
-
-            AS event_id,
-
-        source_id,
-
+ AS event_id,
         
 
     
@@ -39,11 +24,8 @@ transformed AS (
 
     
 
-
-            AS dataset_version,
-
-        CAST(
-            
+ AS dataset_version,
+        TRY_CAST(
 
     
 
@@ -54,12 +36,8 @@ transformed AS (
 
     
 
-
-            AS BIGINT
-        ) AS source_index,
-
-        CAST(
-            
+ AS BIGINT) AS source_index,
+        TRY_CAST(
 
     
 
@@ -70,10 +48,7 @@ transformed AS (
 
     
 
-
-            AS TIMESTAMPTZ
-        ) AS event_timestamp,
-
+ AS TIMESTAMPTZ) AS event_timestamp,
         
 
     
@@ -85,9 +60,7 @@ transformed AS (
 
     
 
-
-            AS service_id,
-
+ AS service_id,
         
 
     
@@ -99,9 +72,7 @@ transformed AS (
 
     
 
-
-            AS application_id,
-
+ AS application_id,
         
 
     
@@ -113,9 +84,7 @@ transformed AS (
 
     
 
-
-            AS host_id,
-
+ AS host_id,
         
 
     
@@ -127,12 +96,8 @@ transformed AS (
 
     
 
-
-            AS observed_service_version,
-
-        UPPER(
-            TRIM(
-                
+ AS observed_service_version,
+        
 
     
 
@@ -143,10 +108,7 @@ transformed AS (
 
     
 
-
-            )
-        ) AS severity,
-
+ AS severity_raw,
         
 
     
@@ -158,9 +120,7 @@ transformed AS (
 
     
 
-
-            AS event_type,
-
+ AS event_type,
         
 
     
@@ -172,18 +132,36 @@ transformed AS (
 
     
 
+ AS message,
+        TRY_CAST(
 
-            AS message,
+    
 
-        TRUE AS is_synthetic,
+        json_extract_string(
+            payload,
+            '$.is_synthetic'
+        )
 
-        run_id,
+    
 
-        ingested_at
-
-    FROM source_data
-
+ AS BOOLEAN) AS is_synthetic
+    FROM "banklog"."raw"."records"
+    WHERE entity = 'banking_logs'
 )
-
-SELECT *
-FROM transformed
+SELECT *,
+    CAST(timezone('UTC', event_timestamp) AS DATE) AS event_date,
+    octet_length(encode(message)) AS message_size_bytes,
+    CASE WHEN UPPER(TRIM(severity_raw)) IN ('INFO','WARNING','ERROR','SEVERE','FAILURE','FATAL')
+        THEN UPPER(TRIM(severity_raw)) ELSE 'UNKNOWN' END AS severity,
+    CASE WHEN message IS NOT NULL THEN TRIM(message) = '' END AS message_empty,
+    CASE
+        WHEN source_id IS DISTINCT FROM 'banking_simulated' OR is_synthetic IS DISTINCT FROM TRUE THEN 'invalid_source'
+        WHEN event_id IS NULL OR TRIM(event_id) = '' THEN 'missing_event_id'
+        WHEN dataset_version IS NULL OR TRIM(dataset_version) = '' THEN 'missing_dataset_version'
+        WHEN source_index IS NULL OR source_index < 0 THEN 'invalid_source_index'
+        WHEN event_timestamp IS NULL THEN 'invalid_temporal_fields'
+        WHEN NULLIF(TRIM(service_id),'') IS NULL OR NULLIF(TRIM(application_id),'') IS NULL
+          OR NULLIF(TRIM(host_id),'') IS NULL OR NULLIF(TRIM(observed_service_version),'') IS NULL
+          OR NULLIF(TRIM(event_type),'') IS NULL THEN 'missing_business_key'
+        ELSE NULL END AS parse_error
+FROM extracted

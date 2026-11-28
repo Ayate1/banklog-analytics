@@ -1,62 +1,27 @@
 version: 2
-
 models:
-
+  - name: stg_bgl_logs
+    description: All BGL log rows, parsed with both known header layouts and classified by parse_error.
   - name: stg_banking_logs
-
-    description: >
-      Typed and standardized synthetic banking
-      technical log events. One row per event.
-
+    description: All synthetic banking events, typed using safe casts and classified by parse_error.
+  - name: stg_applications
+    description: Historical copies of the application catalog.
     columns:
-
-      - name: event_id
-        description: Deterministic event identifier.
-        data_tests:
-          - unique
-          - not_null
-
-      - name: source_index
-        data_tests:
-          - unique
-          - not_null
-
-      - name: event_timestamp
-        data_tests:
-          - not_null
-
-      - name: service_id
-        data_tests:
-          - not_null
-
-      - name: host_id
-        data_tests:
-          - not_null
-
       - name: application_id
-        data_tests:
-          - not_null
-
-      - name: severity
-        description: Normalized severity level.
-        data_tests:
-          - not_null
-          - accepted_values:
-              arguments:
-                values:
-                  - INFO
-                  - WARNING
-                  - ERROR
-                  - FATAL
-
-      - name: source_id
-        data_tests:
-          - not_null
-          - accepted_values:
-              arguments:
-                values:
-                  - banking_simulated
-
-      - name: ingested_at
-        data_tests:
-          - not_null
+        data_tests: [not_null]
+      - name: run_sequence
+        data_tests: [not_null]
+  - name: stg_hosts
+    description: Historical copies of the host catalog.
+    columns:
+      - name: host_id
+        data_tests: [not_null]
+      - name: run_sequence
+        data_tests: [not_null]
+  - name: stg_services
+    description: Historical copies of the service catalog; repeated service IDs across runs are legitimate.
+    columns:
+      - name: service_id
+        data_tests: [not_null]
+      - name: run_sequence
+        data_tests: [not_null]

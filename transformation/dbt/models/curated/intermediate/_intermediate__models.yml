@@ -1,0 +1,43 @@
+version: 2
+models:
+  - name: int_services_current
+    description: Latest collected complete service catalog, optionally bounded by catalog_as_of_run.
+    columns:
+      - name: service_id
+        data_tests: [unique, not_null]
+      - name: service_version
+        data_tests: [not_null]
+      - name: status
+        data_tests: [not_null]
+      - name: criticality
+        data_tests: [not_null]
+  - name: int_event_candidates
+    description: All event rows harmonized and classified, before quality routing.
+  - name: int_log_events
+    description: Valid events; identity violations fail tests rather than being silently deduplicated.
+    columns:
+      - name: event_id
+        data_tests: [unique, not_null]
+      - name: event_timestamp
+        data_tests: [not_null]
+      - name: event_date
+        data_tests: [not_null]
+      - name: host_id
+        data_tests: [not_null]
+      - name: severity
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [INFO, WARNING, ERROR, SEVERE, FAILURE, FATAL, UNKNOWN]
+      - name: source_id
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [bgl, banking_simulated]
+  - name: rejected_log_events
+    description: Rejected records with original payload and primary error reason.
+    columns:
+      - name: parse_error
+        data_tests: [not_null]
