@@ -1,5 +1,5 @@
 from fastapi import FastAPI, HTTPException, Query
-
+from source_api.banking_simulator import router as banking_router
 from source_api.config import (
     BGL_PATH,
     DEFAULT_BATCH_SIZE,
@@ -20,7 +20,7 @@ app = FastAPI(
     ),
     version="1.0.0"
 )
-
+app.include_router(banking_router)
 
 @app.get("/")
 def root():
