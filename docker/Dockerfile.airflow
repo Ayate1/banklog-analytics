@@ -1,0 +1,7 @@
+FROM apache/airflow:3.4.0
+COPY --chown=airflow:root transformation/dbt/requirements.txt /tmp/banklog-requirements.txt
+RUN python -m venv /home/airflow/banklog-venv \
+    && /home/airflow/banklog-venv/bin/python -m pip install --no-cache-dir -r /tmp/banklog-requirements.txt \
+    && /home/airflow/banklog-venv/bin/python -m pip check \
+    && /home/airflow/banklog-venv/bin/python -c 'import duckdb' \
+    && /home/airflow/banklog-venv/bin/dbt --version

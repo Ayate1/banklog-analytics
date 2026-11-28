@@ -1,0 +1,7 @@
+**
+!source_api/
+!source_api/**
+**/__pycache__/
+**/*.pyc
+**/.env
+**/.env.*

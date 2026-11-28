@@ -1,0 +1,53 @@
+name: banklog-local
+services:
+  source-api:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.source
+    environment:
+      BGL_PATH: /data/source/BGL.log
+      BANKING_RELEASE: "${BANKING_RELEASE:-2}"
+    volumes:
+      - ./data/raw/bgl:/data/source:ro
+    ports:
+      - "127.0.0.1:${BANKLOG_API_PORT:-8000}:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=5).close()"]
+      interval: 10s
+      timeout: 8s
+      retries: 12
+      start_period: 10s
+
+  airflow:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.airflow
+    command: ["standalone"]
+    environment:
+      AIRFLOW_HOME: /opt/airflow
+      AIRFLOW__CORE__DAGS_FOLDER: /project/transformation/dags
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "true"
+      AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_USERS: "admin:admin"
+      API_BASE_URL: http://source-api:8000
+      LANDING_DIR: /project/data/landing
+      WAREHOUSE_PATH: /project/data/warehouse/banklog.duckdb
+      BANKLOG_DUCKDB_PATH: /project/data/warehouse/banklog.duckdb
+      BANKLOG_RAW_SCHEMA: raw
+      BGL_BATCH_SIZE: "${BGL_BATCH_SIZE:-10000}"
+      BANKING_BATCH_SIZE: "${BANKING_BATCH_SIZE:-1000}"
+      BGL_PAGES_PER_RUN: "${BGL_PAGES_PER_RUN:-1}"
+      DBT_TARGET_PATH: /tmp/banklog-dbt-target
+      DBT_LOG_PATH: /tmp/banklog-dbt-logs
+      PYTHONDONTWRITEBYTECODE: "1"
+    volumes:
+      - .:/project
+      - airflow_home:/opt/airflow
+    ports:
+      - "127.0.0.1:${BANKLOG_AIRFLOW_PORT:-8081}:8080"
+    depends_on:
+      source-api:
+        condition: service_healthy
+
+volumes:
+  airflow_home:
