@@ -1,0 +1,197 @@
+version: 2
+models:
+- name: dim_date
+  description: Observed UTC event dates, one row per date.
+  columns:
+  - name: date_key
+    description: Stable dimension primary key.
+    data_tests:
+    - unique
+    - not_null
+  - name: calendar_date
+    data_tests:
+    - unique
+    - not_null
+- name: dim_source
+  description: Source provenance, one row per source.
+  columns:
+  - name: source_key
+    description: Stable dimension primary key.
+    data_tests:
+    - unique
+    - not_null
+  - name: source_id
+    data_tests:
+    - unique
+    - not_null
+    - accepted_values:
+        arguments:
+          values:
+          - bgl
+          - banking_simulated
+- name: dim_severity
+  description: Normalized severity categories. Rank is an illustrative ordering, not a measured risk
+    score.
+  columns:
+  - name: severity_key
+    description: Stable dimension primary key.
+    data_tests:
+    - unique
+    - not_null
+  - name: severity_name
+    data_tests:
+    - unique
+    - not_null
+    - accepted_values:
+        arguments:
+          values:
+          - INFO
+          - WARNING
+          - ERROR
+          - SEVERE
+          - FAILURE
+          - FATAL
+          - UNKNOWN
+- name: dim_host
+  description: Source-scoped HPC nodes and simulated hosts, plus unknown members.
+  columns:
+  - name: host_key
+    description: Stable dimension primary key.
+    data_tests:
+    - unique
+    - not_null
+  - name: member_kind
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values:
+          - VALUE
+          - UNKNOWN
+- name: dim_service
+  description: Stable source-scoped service identity, current descriptors, and not-applicable/unknown
+    members. Version history is separate.
+  columns:
+  - name: service_key
+    description: Stable dimension primary key.
+    data_tests:
+    - unique
+    - not_null
+  - name: member_kind
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values:
+          - VALUE
+          - UNKNOWN
+          - NOT_APPLICABLE
+- name: dim_component
+  description: Source-scoped HPC components and non-applicable/unknown members.
+  columns:
+  - name: component_key
+    description: Stable dimension primary key.
+    data_tests:
+    - unique
+    - not_null
+  - name: member_kind
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values:
+          - VALUE
+          - UNKNOWN
+          - NOT_APPLICABLE
+- name: dim_event_type
+  description: Source-scoped event types; literal BGL NULL is a valid string.
+  columns:
+  - name: event_type_key
+    description: Stable dimension primary key.
+    data_tests:
+    - unique
+    - not_null
+  - name: member_kind
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values:
+          - VALUE
+          - UNKNOWN
+- name: fct_log_events
+  description: One row per valid event; no raw message text duplicated. Original byte count and is_alert
+    are NULL when not applicable. Service version observed in each synthetic log is retained.
+  columns:
+  - name: event_id
+    description: One row per valid event.
+    data_tests:
+    - unique
+    - not_null
+  - name: date_key
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_date')
+          field: date_key
+  - name: source_key
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_source')
+          field: source_key
+  - name: severity_key
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_severity')
+          field: severity_key
+  - name: host_key
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_host')
+          field: host_key
+  - name: service_key
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_service')
+          field: service_key
+  - name: component_key
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_component')
+          field: component_key
+  - name: event_type_key
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_event_type')
+          field: event_type_key
+  - name: event_timestamp
+    data_tests:
+    - not_null
+  - name: event_date
+    data_tests:
+    - not_null
+  - name: event_count
+    data_tests:
+    - not_null
+  - name: run_id
+    data_tests:
+    - not_null
+  - name: dataset_version
+    data_tests:
+    - not_null
+  - name: ingested_at
+    data_tests:
+    - not_null

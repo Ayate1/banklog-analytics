@@ -46,3 +46,19 @@ LEFT JOIN {{ ref('dim_host') }} d_host ON e.host_key = d_host.host_key
 LEFT JOIN {{ ref('dim_service') }} d_service ON e.service_key = d_service.service_key
 LEFT JOIN {{ ref('dim_component') }} d_component ON e.component_key = d_component.component_key
 LEFT JOIN {{ ref('dim_event_type') }} d_event_type ON e.event_type_key = d_event_type.event_type_key
+
+
+{% if target.type == 'bigquery' %}
+    {{ config(
+        partition_by={
+            "field": "event_date",
+            "data_type": "date",
+            "granularity": "day"
+        },
+        cluster_by=[
+            "source_key",
+            "severity_key",
+            "event_id"
+        ]
+    ) }}
+{% endif %}

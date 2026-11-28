@@ -1,0 +1,22 @@
+
+    
+    
+
+with all_values as (
+
+    select
+        member_kind as value_field,
+        count(*) as n_records
+
+    from "banklog"."main_marts"."dim_component"
+    group by member_kind
+
+)
+
+select *
+from all_values
+where value_field not in (
+    'VALUE','UNKNOWN','NOT_APPLICABLE'
+)
+
+

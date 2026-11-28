@@ -1,0 +1,20 @@
+
+banklog_analytics:
+  target: cloud
+
+  outputs:
+    cloud:
+      type: bigquery
+      method: oauth
+
+      project: "{{ env_var('BANKLOG_GCP_PROJECT') }}"
+      dataset: "{{ env_var('BANKLOG_BQ_DATASET', 'banklog') }}"
+      location: "{{ env_var('BANKLOG_BQ_REGION', 'europe-west9') }}"
+
+      threads: 2
+      priority: interactive
+
+      job_execution_timeout_seconds: 600
+      job_retries: 1
+
+      maximum_bytes_billed: 5368709120

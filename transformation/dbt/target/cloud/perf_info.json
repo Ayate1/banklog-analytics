@@ -1,0 +1,56 @@
+{
+    "path_count": 214,
+    "parsed_path_count": 214,
+    "static_analysis_path_count": 22,
+    "static_analysis_parsed_path_count": 7,
+    "is_partial_parse_enabled": false,
+    "is_static_analysis_enabled": true,
+    "read_files_elapsed": 3.4752038000151515,
+    "load_macros_elapsed": 3.150579300010577,
+    "parse_project_elapsed": 5.520692299993243,
+    "patch_sources_elapsed": 0.12169520003953949,
+    "process_manifest_elapsed": 0.22774459997890517,
+    "load_all_elapsed": 12.848162500013132,
+    "projects": [
+        {
+            "project_name": "banklog_analytics",
+            "elapsed": 5.511240299965721,
+            "parsers": [
+                {
+                    "parser": "model",
+                    "elapsed": 1.5858808999764733,
+                    "parsed_path_count": 22
+                },
+                {
+                    "parser": "test",
+                    "elapsed": 0.5988081999821588,
+                    "parsed_path_count": 12
+                },
+                {
+                    "parser": "test",
+                    "elapsed": 3.322403700032737,
+                    "parsed_path_count": 6
+                }
+            ],
+            "parsed_path_count": 40
+        },
+        {
+            "project_name": "dbt_bigquery",
+            "elapsed": 0.004262400034349412,
+            "parsers": [],
+            "parsed_path_count": 0
+        },
+        {
+            "project_name": "dbt",
+            "elapsed": 0.004691299924161285,
+            "parsers": [
+                {
+                    "parser": "doc",
+                    "elapsed": 0.0007171999895945191,
+                    "parsed_path_count": 1
+                }
+            ],
+            "parsed_path_count": 1
+        }
+    ]
+}

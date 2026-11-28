@@ -1,0 +1,1 @@
+select * from "banklog"."main_curated"."int_services_current"

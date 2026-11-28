@@ -1,0 +1,1 @@
+SELECT * FROM "banklog"."main_analytics"."ana_service_version_quality" WHERE service_id = 'SVC05' ORDER BY service_version

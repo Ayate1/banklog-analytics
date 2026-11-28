@@ -1,50 +1,56 @@
 {
-    "path_count": 155,
-    "parsed_path_count": 17,
-    "static_analysis_path_count": 9,
-    "static_analysis_parsed_path_count": 2,
-    "is_partial_parse_enabled": true,
+    "path_count": 179,
+    "parsed_path_count": 179,
+    "static_analysis_path_count": 22,
+    "static_analysis_parsed_path_count": 7,
+    "is_partial_parse_enabled": false,
     "is_static_analysis_enabled": true,
-    "read_files_elapsed": 0.348906100000022,
-    "load_macros_elapsed": 0.023727399995550513,
-    "parse_project_elapsed": 1.4161823999893386,
-    "patch_sources_elapsed": 2.139998832717538e-05,
-    "process_manifest_elapsed": 0.00908509999862872,
-    "load_all_elapsed": 2.2036316000157967,
+    "read_files_elapsed": 0.1630680999951437,
+    "load_macros_elapsed": 1.1088838000432588,
+    "parse_project_elapsed": 1.869958100025542,
+    "patch_sources_elapsed": 0.04673419997561723,
+    "process_manifest_elapsed": 0.06499169999733567,
+    "load_all_elapsed": 3.3593565999763086,
     "projects": [
         {
             "project_name": "banklog_analytics",
-            "elapsed": 1.4160195000004023,
+            "elapsed": 1.8654533000662923,
             "parsers": [
                 {
                     "parser": "model",
-                    "elapsed": 0.6224243000033312,
-                    "parsed_path_count": 9
+                    "elapsed": 0.5234314000117593,
+                    "parsed_path_count": 22
                 },
                 {
                     "parser": "test",
-                    "elapsed": 0.2364712000126019,
-                    "parsed_path_count": 5
+                    "elapsed": 0.20078919996740296,
+                    "parsed_path_count": 12
                 },
                 {
                     "parser": "test",
-                    "elapsed": 0.5570961000048555,
-                    "parsed_path_count": 2
+                    "elapsed": 1.1395784000051208,
+                    "parsed_path_count": 6
                 }
             ],
-            "parsed_path_count": 16
+            "parsed_path_count": 40
         },
         {
             "project_name": "dbt_duckdb",
-            "elapsed": 0,
+            "elapsed": 0.001777400029823184,
             "parsers": [],
             "parsed_path_count": 0
         },
         {
             "project_name": "dbt",
-            "elapsed": 0,
-            "parsers": [],
-            "parsed_path_count": 0
+            "elapsed": 0.0024622000055387616,
+            "parsers": [
+                {
+                    "parser": "doc",
+                    "elapsed": 0.00026269996305927634,
+                    "parsed_path_count": 1
+                }
+            ],
+            "parsed_path_count": 1
         }
     ]
 }
