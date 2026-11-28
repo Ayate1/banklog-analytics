@@ -84,3 +84,14 @@ resource "google_bigquery_dataset_iam_member" "transform_editor" {
   role       = "roles/bigquery.dataEditor"
   member     = "serviceAccount:${google_service_account.transform.email}"
 }
+
+resource "google_cloud_run_v2_service_iam_member" "collector_source_invoker" {
+  count = var.source_image == null ? 0 : 1
+
+  project  = var.project_id
+  location = var.region
+  name     = google_cloud_run_v2_service.source_api[0].name
+
+  role   = "roles/run.invoker"
+  member = "serviceAccount:${google_service_account.collect.email}"
+}

@@ -37,3 +37,7 @@ output "collect_service_account" {
 output "transform_service_account" {
   value = google_service_account.transform.email
 }
+output "source_api_url" {
+  description = "Private Source API endpoint"
+  value       = try(google_cloud_run_v2_service.source_api[0].uri, null)
+}

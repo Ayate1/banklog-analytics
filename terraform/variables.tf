@@ -26,3 +26,21 @@ variable "enable_composer" {
   type        = bool
   default     = false
 }
+
+variable "source_image" {
+  description = "Docker image URI for the Source API"
+  type        = string
+  default     = null
+}
+
+variable "banking_release" {
+  description = "Banking simulator release"
+  type        = number
+  default     = 1
+
+  validation {
+    condition     = contains([1, 2], var.banking_release)
+    error_message = "Banking release must be 1 or 2."
+  }
+}
+

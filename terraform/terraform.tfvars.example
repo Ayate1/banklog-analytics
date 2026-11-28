@@ -6,3 +6,5 @@ region = "europe-west9"
 enable_composer = false
 
 allow_data_destroy = false
+source_image    = null
+banking_release = 1
