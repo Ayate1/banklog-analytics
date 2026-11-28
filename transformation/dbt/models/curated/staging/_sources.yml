@@ -1,0 +1,60 @@
+version: 2
+
+sources:
+
+  - name: banklog_raw
+
+    schema: "{{ env_var('BANKLOG_RAW_SCHEMA', 'raw') }}"
+
+    description: >
+      Raw data collected from BGL and
+      the synthetic banking system.
+
+    tables:
+
+      - name: records
+
+        description: >
+          Raw events and reference data
+          collected through the REST API.
+
+        config:
+          loaded_at_field: ingested_at
+
+          freshness:
+            warn_after:
+              count: 24
+              period: hour
+
+            error_after:
+              count: 48
+              period: hour
+
+        columns:
+          - name: run_id
+            data_tests:
+              - not_null
+
+          - name: source_id
+            data_tests:
+              - not_null
+
+          - name: entity
+            data_tests:
+              - not_null
+
+          - name: payload
+            data_tests:
+              - not_null
+
+      - name: loaded_runs
+
+        description: >
+          Technical history of successfully
+          loaded ingestion runs.
+
+        columns:
+          - name: run_id
+            data_tests:
+              - unique
+              - not_null

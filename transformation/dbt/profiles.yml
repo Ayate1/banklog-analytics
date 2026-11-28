@@ -1,0 +1,11 @@
+banklog_analytics:
+
+  target: dev
+
+  outputs:
+
+    dev:
+      type: duckdb
+      path: "{{ env_var('BANKLOG_DUCKDB_PATH') }}"
+      schema: main
+      threads: 4

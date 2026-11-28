@@ -1,0 +1,36 @@
+name: 'banklog_analytics'
+version: '1.0.0'
+config-version: 2
+
+profile: 'banklog_analytics'
+
+model-paths: ["models"]
+snapshot-paths: ["snapshots"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+seed-paths: ["seeds"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  banklog_analytics:
+
+    curated:
+      +materialized: view
+      +schema: curated
+
+      staging:
+        +materialized: view
+
+      intermediate:
+        +materialized: view
+
+    marts:
+      +materialized: table
+      +schema: marts
+
+    analyses:
+      +materialized: view
+      +schema: analytics
