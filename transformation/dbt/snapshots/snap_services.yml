@@ -1,0 +1,45 @@
+version: 2
+
+snapshots:
+  - name: snap_services
+    relation: ref('int_services_current')
+    description: >
+      SCD Type 2 history of the simulated banking service catalog.
+      Validity dates are observation times of the snapshot execution.
+    config:
+      schema: snapshots
+      unique_key: service_id
+      strategy: check
+      check_cols:
+        - service_name
+        - application_id
+        - host_id
+        - service_version
+        - criticality
+        - status
+    columns:
+      - name: dbt_scd_id
+        data_tests:
+          - unique
+          - not_null
+      - name: service_id
+        data_tests:
+          - not_null
+      - name: dbt_valid_from
+        data_tests:
+          - not_null
+      - name: service_version
+        data_tests:
+          - not_null
+      - name: criticality
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [HIGH, CRITICAL]
+      - name: status
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [ACTIVE]
