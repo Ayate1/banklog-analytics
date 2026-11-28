@@ -9,3 +9,4 @@ allow_data_destroy = false
 source_image    = null
 banking_release = 1
 collector_image = null
+dbt_image = null

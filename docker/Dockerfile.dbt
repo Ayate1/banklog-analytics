@@ -1,0 +1,20 @@
+
+FROM python:3.12-slim
+
+ENV PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    DBT_SEND_ANONYMOUS_USAGE_STATS=false
+
+WORKDIR /app
+
+COPY transformation/dbt/requirements-container.txt /tmp/requirements.txt
+
+RUN pip install --no-cache-dir -r /tmp/requirements.txt
+
+COPY transformation/dbt/ /app/dbt/
+
+WORKDIR /app/dbt
+
+ENV DBT_PROFILES_DIR=/app/dbt/profiles_cloud
+
+CMD ["sh", "-c", "dbt source freshness --target cloud && dbt build --target cloud"]

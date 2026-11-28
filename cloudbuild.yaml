@@ -1,0 +1,49 @@
+
+steps:
+  # Build Source API
+  - name: 'gcr.io/cloud-builders/docker'
+    id: 'build-source'
+    args:
+      - 'build'
+      - '-f'
+      - 'docker/Dockerfile.source'
+      - '-t'
+      - '${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/banklog-source:${_TAG}'
+      - '.'
+
+  # Build Collector
+  - name: 'gcr.io/cloud-builders/docker'
+    id: 'build-collector'
+    args:
+      - 'build'
+      - '-f'
+      - 'docker/Dockerfile.collector'
+      - '-t'
+      - '${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/banklog-collector:${_TAG}'
+      - '.'
+
+  # Build dbt
+  - name: 'gcr.io/cloud-builders/docker'
+    id: 'build-dbt'
+    args:
+      - 'build'
+      - '-f'
+      - 'docker/Dockerfile.dbt'
+      - '-t'
+      - '${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/banklog-dbt:${_TAG}'
+      - '.'
+
+images:
+  - '${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/banklog-source:${_TAG}'
+  - '${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/banklog-collector:${_TAG}'
+  - '${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/banklog-dbt:${_TAG}'
+
+substitutions:
+  _REGION: 'europe-west9'
+  _REPOSITORY: 'banklog-images'
+  _TAG: 'dev'
+
+options:
+  logging: CLOUD_LOGGING_ONLY
+
+timeout: '1800s'
