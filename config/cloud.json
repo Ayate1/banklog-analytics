@@ -1,0 +1,18 @@
+
+{
+  "prefix": "banklog",
+  "datasets": {
+    "raw": "banklog_raw",
+    "curated": "banklog_curated",
+    "marts": "banklog_marts",
+    "snapshots": "banklog_snapshots",
+    "analytics": "banklog_analytics"
+  },
+  "tables": {
+    "records": "records",
+    "loaded_runs": "loaded_runs"
+  },
+  "source_object": "BGL.log",
+  "landing_prefix": "runs",
+  "registry_repository": "banklog-images"
+}

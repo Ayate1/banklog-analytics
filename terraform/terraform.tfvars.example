@@ -1,0 +1,8 @@
+
+project_id = "banklog-analytics"
+
+region = "europe-west9"
+
+enable_composer = false
+
+allow_data_destroy = false
